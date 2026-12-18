@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porikkha Dei — Practice Smart, Score Higher</title>
+    <meta
+      name="description"
+      content="Porikkha Dei is a modern online practice and mock exam platform for timed tests, instant explanations, and progress tracking."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#" class="brand" aria-label="Porikkha Dei Home">
+          <span class="brand-badge">P</span>
+          <span class="brand-text">
+            <strong>Porikkha Dei</strong>
+            <small>পরীক্ষা দেই</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#tracks">Exam Tracks</a>
+          <a href="#demo">Try a Question</a>
+        </nav>
+        <a href="#demo" class="btn btn-primary btn-sm">Start Practice</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="pill">Sample Home Page · Live Preview</span>
+            <h1>
+              Practice smarter for every exam with
+              <span class="highlight">Porikkha Dei</span>
+            </h1>
+            <p class="lead">
+              Timed mock tests, chapter-wise MCQ drills, and instant answer
+              explanations designed to build speed and confidence before exam
+              day.
+            </p>
+            <div class="hero-actions">
+              <a href="#demo" class="btn btn-primary">Try Sample Quiz</a>
+              <a href="#tracks" class="btn btn-secondary">Explore Tracks</a>
+            </div>
+            <dl class="hero-stats">
+              <div>
+                <dt>Mock Exams</dt>
+                <dd>Timed &amp; Realistic</dd>
+              </div>
+              <div>
+                <dt>Feedback</dt>
+                <dd>Instant Results</dd>
+              </div>
+              <div>
+                <dt>Progress</dt>
+                <dd>Topic Insights</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-card" id="demo" aria-live="polite">
+            <div class="card-top">
+              <span class="card-tag">Interactive Sample Quiz</span>
+              <span class="quiz-progress" id="quiz-progress">Question 1 of 3</span>
+            </div>
+            <h2 class="quiz-question" id="quiz-question"></h2>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p class="quiz-feedback" id="quiz-feedback"></p>
+            <div class="quiz-footer">
+              <span class="quiz-score" id="quiz-score">Score: 0 / 3</span>
+              <button type="button" class="btn btn-primary btn-sm" id="quiz-next" hidden>
+                Next Question
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Why Porikkha Dei</span>
+            <h2>Built for focused, stress-free preparation</h2>
+            <p>
+              Everything you need to turn daily practice into measurable exam
+              readiness.
+            </p>
+          </div>
+          <div class="feature-grid">
+            <article class="card">
+              <div class="icon-box">⏱️</div>
+              <h3>Timed Mock Tests</h3>
+              <p>
+                Simulate real exam pressure with countdown timers, auto-submit,
+                and negative marking modes.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon-box">⚡</div>
+              <h3>Instant Explanations</h3>
+              <p>
+                Review right and wrong choices immediately with concise,
+                step-by-step solutions after every submission.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon-box">📊</div>
+              <h3>Weak-Topic Insights</h3>
+              <p>
+                Spot which subjects and chapters cost you marks so you know
+                exactly what to revise next.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon-box">📱</div>
+              <h3>Practice Anywhere</h3>
+              <p>
+                Fast, lightweight interface that works smoothly across desktop,
+                tablet, and mobile screens.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="tracks">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Exam Tracks</span>
+            <h2>Start from a track that matches your goal</h2>
+          </div>
+          <div class="track-grid">
+            <article class="track-card">
+              <span class="track-badge">Academic</span>
+              <h3>SSC &amp; HSC Model Tests</h3>
+              <p>Chapter-wise MCQ sets for Physics, Chemistry, Math, and ICT.</p>
+            </article>
+            <article class="track-card">
+              <span class="track-badge">Admission</span>
+              <h3>University Admission Prep</h3>
+              <p>Rapid-fire question banks tailored for Engineering and Varsity tests.</p>
+            </article>
+            <article class="track-card">
+              <span class="track-badge">Career</span>
+              <h3>BCS &amp; Job Preliminary</h3>
+              <p>Full-length preliminary simulations with general knowledge and aptitude.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p><strong>Porikkha Dei</strong> (পরীক্ষা দেই) — Sample Project</p>
+        <p class="muted">Deployed on Vercel · Ready to expand</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
