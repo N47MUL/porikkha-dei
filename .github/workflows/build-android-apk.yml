@@ -1,0 +1,87 @@
+name: Build & Release Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "android/**"
+      - "index.html"
+      - "styles.css"
+      - "script.js"
+      - ".github/workflows/build-android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Bundle web assets for offline fallback
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp index.html styles.css script.js android/app/src/main/assets/
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Generate Android release keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore android/app/release.keystore \
+            -storetype PKCS12 \
+            -alias porikkha \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass porikkha123 \
+            -keypass porikkha123 \
+            -dname "CN=Porikkha Dei, OU=Mobile, O=Porikkha Dei, L=Dhaka, S=Dhaka, C=BD"
+
+      - name: Build signed release APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+
+      - name: Verify release APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk porikkha-dei.apk
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" verify --verbose porikkha-dei.apk
+          ls -lh porikkha-dei.apk
+
+      - name: Upload APK build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: porikkha-dei-apk
+          path: porikkha-dei.apk
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" porikkha-dei.apk --clobber
+          else
+            gh release create "$TAG" porikkha-dei.apk \
+              --title "Porikkha Dei Android App ($TAG)" \
+              --notes "Signed Android APK for **Porikkha Dei** built automatically via GitHub Actions.
+
+          - **Direct APK download:** \`porikkha-dei.apk\` (Android 7.0+)
+          - **Live web app:** https://porikkha-dei.vercel.app
+          - Includes bundled offline fallback for the homepage and interactive sample quiz."
+          fi

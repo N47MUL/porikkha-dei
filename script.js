@@ -84,4 +84,8 @@ nextBtn.addEventListener("click", () => {
   renderQuestion();
 });
 
+if (navigator.userAgent.includes("PorikkhaDeiApp")) {
+  document.body.classList.add("is-android-app");
+}
+
 renderQuestion();

@@ -108,6 +108,64 @@ body {
   color: var(--primary);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn-android {
+  background: var(--success);
+  color: #fff;
+}
+
+.btn-android:hover {
+  background: #047857;
+}
+
+.download-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #eef2ff 0%, #ecfdf5 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 2.25rem;
+}
+
+.download-copy {
+  max-width: 540px;
+}
+
+.download-copy h2 {
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.download-copy p {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+body.is-android-app .apk-download-only {
+  display: none;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -448,6 +506,14 @@ body {
 @media (max-width: 600px) {
   .nav-links {
     display: none;
+  }
+
+  .nav-actions .btn-primary {
+    display: none;
+  }
+
+  .download-banner {
+    padding: 1.5rem;
   }
 
   .feature-grid,
