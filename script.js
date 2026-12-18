@@ -86,6 +86,17 @@ nextBtn.addEventListener("click", () => {
 
 if (navigator.userAgent.includes("PorikkhaDeiApp")) {
   document.body.classList.add("is-android-app");
+} else {
+  fetch("/version.json", { cache: "no-store" })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || !data.versionName) return;
+      const versionLabel = document.getElementById("apk-version-label");
+      if (versionLabel) {
+        versionLabel.textContent = `Android App · v${data.versionName}`;
+      }
+    })
+    .catch(() => {});
 }
 
 renderQuestion();

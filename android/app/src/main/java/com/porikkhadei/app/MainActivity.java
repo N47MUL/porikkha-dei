@@ -24,6 +24,7 @@ public class MainActivity extends Activity {
 
     private WebView webView;
     private ProgressBar progressBar;
+    private UpdateManager updateManager;
     private boolean fellBackToOffline = false;
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -96,6 +97,17 @@ public class MainActivity extends Activity {
         });
 
         webView.loadUrl(LIVE_URL);
+
+        updateManager = new UpdateManager(this);
+        updateManager.checkForUpdate();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (updateManager != null) {
+            updateManager.resumePendingInstallIfAllowed();
+        }
     }
 
     @Override
