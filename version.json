@@ -1,7 +1,7 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1.0",
+  "versionCode": 3,
+  "versionName": "1.2.0",
   "apkUrl": "https://github.com/N47MUL/porikkha-dei/releases/latest/download/porikkha-dei.apk",
   "releaseUrl": "https://github.com/N47MUL/porikkha-dei/releases/latest",
-  "releaseNotes": "Added automatic in-app update check with one-tap download and install prompt."
+  "releaseNotes": "Added instant local disk cache with silent background sync and non-blocking asset loading so the app opens immediately."
 }

@@ -11,6 +11,7 @@ import android.view.Window;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -25,6 +26,7 @@ public class MainActivity extends Activity {
     private WebView webView;
     private ProgressBar progressBar;
     private UpdateManager updateManager;
+    private WebCacheManager webCacheManager;
     private boolean fellBackToOffline = false;
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -35,10 +37,13 @@ public class MainActivity extends Activity {
         Window window = getWindow();
         window.setStatusBarColor(Color.parseColor("#4F46E5"));
 
+        webCacheManager = new WebCacheManager(this);
+
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#F8FAFC"));
 
         webView = new WebView(this);
+        webView.setBackgroundColor(Color.parseColor("#F8FAFC"));
         root.addView(webView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
@@ -49,7 +54,7 @@ public class MainActivity extends Activity {
         progressBar.setIndeterminate(false);
         FrameLayout.LayoutParams barParams = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
-                10
+                8
         );
         root.addView(progressBar, barParams);
 
@@ -58,10 +63,12 @@ public class MainActivity extends Activity {
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
+        settings.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
         settings.setSupportZoom(false);
-        settings.setUserAgentString(settings.getUserAgentString() + " PorikkhaDeiApp/1.0");
+        settings.setUserAgentString(settings.getUserAgentString() + " PorikkhaDeiApp/1.2");
 
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -72,6 +79,17 @@ public class MainActivity extends Activity {
         });
 
         webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                if ("GET".equalsIgnoreCase(request.getMethod())) {
+                    WebResourceResponse cached = webCacheManager.interceptRequest(request.getUrl());
+                    if (cached != null) {
+                        return cached;
+                    }
+                }
+                return super.shouldInterceptRequest(view, request);
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
@@ -96,8 +114,13 @@ public class MainActivity extends Activity {
             }
         });
 
+        // Loads immediately from local disk cache (or bundled assets on first launch)
         webView.loadUrl(LIVE_URL);
 
+        // Silently refresh cached web assets in the background for next launch
+        webCacheManager.refreshCacheInBackground();
+
+        // Check GitHub/Vercel version.json for newer APK release
         updateManager = new UpdateManager(this);
         updateManager.checkForUpdate();
     }
